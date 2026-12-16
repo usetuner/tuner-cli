@@ -125,7 +125,11 @@
               "analysis_failed",
               "ran",
               "pending",
-              "canceled"
+              "canceled",
+              "queued",
+              "in_call",
+              "waiting_for_agent_call",
+              "analyzing"
             ]
           },
           "failure_category": {

@@ -31,6 +31,21 @@ function check(stdout: string) {
   return doc;
 }
 
+describe("run-result schema", () => {
+  it("accepts the new in-progress verdicts and keeps pending", () => {
+    const verdicts = schema.properties.scenarios.items.properties.verdict.enum;
+    expect(verdicts).toEqual(
+      expect.arrayContaining([
+        "pending",
+        "queued",
+        "in_call",
+        "waiting_for_agent_call",
+        "analyzing",
+      ]),
+    );
+  });
+});
+
 describe("--output json matches schema_version 1", () => {
   it("passed run; stdout holds only the document", async () => {
     const rt = makeRuntime(happyApi());

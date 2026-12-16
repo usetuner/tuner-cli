@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildDocument, listDocument, scenarioName } from "../../src/domain/document.js";
-import { summarize } from "../../src/domain/run-summary.js";
+import { IN_PROGRESS, summarize } from "../../src/domain/run-summary.js";
 import { call, defaultAgent, makeRun } from "../helpers.js";
 
 describe("summarize", () => {
@@ -25,6 +25,13 @@ describe("summarize", () => {
       canceled: 1,
       pending: 1,
     });
+  });
+
+  it("counts every in-progress verdict as pending", () => {
+    const run = makeRun({
+      simulation_calls: IN_PROGRESS.map((verdict) => call({ verdict })),
+    });
+    expect(summarize(run)).toMatchObject({ total: 5, pending: 5, inconclusive: 0 });
   });
 
   it("is all zeros without a run", () => {
