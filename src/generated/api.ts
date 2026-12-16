@@ -9542,7 +9542,7 @@ export interface components {
          * Verdict
          * @enum {string}
          */
-        Verdict: "passed" | "failed" | "not_connected" | "setup_error" | "platform_error" | "unreported" | "analysis_failed" | "ran" | "pending" | "canceled";
+        Verdict: "passed" | "failed" | "not_connected" | "setup_error" | "platform_error" | "unreported" | "analysis_failed" | "ran" | "pending" | "canceled" | "queued" | "in_call" | "waiting_for_agent_call" | "analyzing";
         /**
          * VoiceClipResponse
          * @description A single caller-turn clip within a voice clip set, in playback order.

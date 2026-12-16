@@ -17,6 +17,15 @@ const INCONCLUSIVE: Verdict[] = [
   "analysis_failed",
 ];
 
+/** Verdicts of a call that has not finished; older servers send only `pending`. */
+export const IN_PROGRESS: readonly Verdict[] = [
+  "pending",
+  "queued",
+  "in_call",
+  "waiting_for_agent_call",
+  "analyzing",
+];
+
 /** Counts the server's verdicts; it never derives its own. */
 export function summarize(run: Run | undefined): Summary {
   const summary: Summary = {

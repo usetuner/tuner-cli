@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0]
+
+### Changed
+
+- Per-call `verdict` now accepts `queued`, `in_call`, `waiting_for_agent_call` and `analyzing`, which the backend reports in place of `pending`. `pending` is still accepted. In-progress calls are no longer printed as result lines.
+
 ## [0.4.0]
 
 ### Added

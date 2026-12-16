@@ -10,7 +10,7 @@ import {
   terminalOutput,
   useColor,
 } from "../../src/adapters/terminal.js";
-import { summarize } from "../../src/domain/run-summary.js";
+import { IN_PROGRESS, summarize } from "../../src/domain/run-summary.js";
 import { FakeApi, call, makeRun, makeRuntime } from "../helpers.js";
 
 describe("terminal renderer", () => {
@@ -99,6 +99,25 @@ describe("terminal renderer", () => {
     out.run(undefined);
     expect(rt.err()).toBe("hello\n");
     expect(rt.out().match(/passed/g)).toHaveLength(1);
+  });
+
+  it("skips every in-progress verdict", () => {
+    const rt = makeRuntime(new FakeApi());
+    const out = terminalOutput(rt, false);
+    for (const verdict of IN_PROGRESS) {
+      out.run(makeRun({ simulation_calls: [call({ verdict })] }));
+    }
+    expect(rt.out()).toBe("");
+    out.run(makeRun());
+    expect(rt.out().match(/passed/g)).toHaveLength(1);
+  });
+
+  it("labels in-progress verdicts in a scenario line", () => {
+    const plain = painter(false);
+    expect(scenarioLine(call({ verdict: "in_call" }), plain)).toContain("… in call");
+    expect(scenarioLine(call({ verdict: "waiting_for_agent_call" }), plain)).toContain(
+      "… awaiting agent",
+    );
   });
 
   it("puts verdicts on stderr with --output json", () => {

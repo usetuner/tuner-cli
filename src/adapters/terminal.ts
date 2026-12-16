@@ -1,5 +1,5 @@
 import { scenarioName } from "../domain/document.js";
-import { type Summary, summarize } from "../domain/run-summary.js";
+import { IN_PROGRESS, type Summary, summarize } from "../domain/run-summary.js";
 import type { Run, SimCall, Suite, Verdict } from "../domain/types.js";
 import type { Output, Runtime, Stream } from "../ports.js";
 
@@ -24,6 +24,10 @@ const VERDICT_STYLE: Record<Verdict, { mark: string; label: string; color: numbe
   analysis_failed: { mark: "!", label: "analysis failed", color: 33 },
   canceled: { mark: "-", label: "canceled", color: 90 },
   pending: { mark: "…", label: "pending", color: 90 },
+  queued: { mark: "…", label: "queued", color: 90 },
+  in_call: { mark: "…", label: "in call", color: 90 },
+  waiting_for_agent_call: { mark: "…", label: "awaiting agent", color: 90 },
+  analyzing: { mark: "…", label: "analyzing", color: 90 },
 };
 
 export function scenarioLine(call: SimCall, paint: Paint): string {
@@ -112,7 +116,8 @@ export function terminalOutput(runtime: Runtime, json: boolean): Output {
     progress: (line) => runtime.stderr.write(line + "\n"),
     run(run: Run | undefined) {
       for (const call of run?.simulation_calls ?? []) {
-        if (call.verdict === "pending" || printed.get(call.scenario_id) === call.verdict) continue;
+        if (IN_PROGRESS.includes(call.verdict) || printed.get(call.scenario_id) === call.verdict)
+          continue;
         printed.set(call.scenario_id, call.verdict);
         resultStream.write(scenarioLine(call, paint) + "\n");
       }
